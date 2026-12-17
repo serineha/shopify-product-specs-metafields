@@ -1,0 +1,111 @@
+{%- comment -%}
+  product-specs.liquid — Online Store 2.0 section
+  ------------------------------------------------------------------
+  Shows a clean specifications table + highlights + "what's in the box"
+  from product metafields (namespace `specs`). Every row is optional:
+  empty metafields are skipped, so one template works for every product.
+  Labels are translatable (locales), values come from the metafields,
+  which Shopify translates per language through Translate & Adapt.
+{%- endcomment -%}
+
+{%- liquid
+  assign p = product
+  assign m = p.metafields.specs
+  assign has_rows = false
+  if m.material != blank or m.dimensions != blank or m.weight != blank or m.age_range != blank or m.origin != blank or m.warranty != blank or m.delivery_days != blank
+    assign has_rows = true
+  endif
+-%}
+
+{%- if has_rows or m.highlights != blank or m.in_the_box != blank -%}
+<section class="pspecs section-{{ section.id }}" aria-labelledby="pspecs-title-{{ section.id }}">
+  <div class="page-width">
+    <h2 id="pspecs-title-{{ section.id }}" class="pspecs__title">{%- if section.settings.heading != blank -%}{{ section.settings.heading | escape }}{%- else -%}{{ 'products.specs.title' | t }}{%- endif -%}</h2>
+
+    <div class="pspecs__grid">
+      {%- if m.highlights != blank -%}
+        <div class="pspecs__card">
+          <h3>{{ 'products.specs.highlights' | t }}</h3>
+          <ul class="pspecs__ticks" role="list">
+            {%- for item in m.highlights.value -%}
+              <li>{{ item | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if has_rows -%}
+        <div class="pspecs__card">
+          <h3>{{ 'products.specs.details' | t }}</h3>
+          <dl class="pspecs__table">
+            {%- if m.material != blank -%}<div><dt>{{ 'products.specs.material' | t }}</dt><dd>{{ m.material.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.dimensions != blank -%}
+              {%- assign d = m.dimensions.value -%}
+              <div><dt>{{ 'products.specs.dimensions' | t }}</dt><dd dir="ltr">{{ d.length }} × {{ d.width }} × {{ d.height }} {{ d.unit | default: 'cm' }}</dd></div>
+            {%- endif -%}
+            {%- if m.weight != blank -%}<div><dt>{{ 'products.specs.weight' | t }}</dt><dd dir="ltr">{{ m.weight.value.value }} {{ m.weight.value.unit }}</dd></div>{%- endif -%}
+            {%- if m.age_range != blank -%}<div><dt>{{ 'products.specs.age' | t }}</dt><dd>{{ m.age_range.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.origin != blank -%}<div><dt>{{ 'products.specs.origin' | t }}</dt><dd>{{ m.origin.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.warranty != blank -%}<div><dt>{{ 'products.specs.warranty' | t }}</dt><dd>{{ m.warranty.value | escape }}</dd></div>{%- endif -%}
+            {%- if m.delivery_days != blank -%}
+              <div><dt>{{ 'products.specs.delivery' | t }}</dt><dd>{{ 'products.specs.delivery_value' | t: days: m.delivery_days.value }}</dd></div>
+            {%- endif -%}
+          </dl>
+        </div>
+      {%- endif -%}
+
+      {%- if m.in_the_box != blank -%}
+        <div class="pspecs__card">
+          <h3>{{ 'products.specs.in_the_box' | t }}</h3>
+          <ul class="pspecs__box" role="list">
+            {%- for item in m.in_the_box.value -%}
+              <li>{{ item | escape }}</li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if m.size_guide != blank and section.settings.show_size_guide -%}
+      <details class="pspecs__guide">
+        <summary>{{ 'products.specs.size_guide' | t }}</summary>
+        <div class="rte">{{ m.size_guide | metafield_tag }}</div>
+      </details>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% style %}
+  .section-{{ section.id }} { padding-block: {{ section.settings.padding }}px; }
+  .pspecs__title { margin: 0 0 1.5rem; }
+  .pspecs__grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .pspecs__card { border: 1px solid rgb(0 0 0 / .08); border-radius: 14px; padding: 1.25rem 1.4rem; background: rgb(var(--color-background, 255 255 255)); }
+  .pspecs__card h3 { font-size: 1rem; margin: 0 0 .9rem; }
+  .pspecs__table { margin: 0; display: grid; }
+  .pspecs__table > div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px dashed rgb(0 0 0 / .1); }
+  .pspecs__table > div:last-child { border-bottom: 0; }
+  .pspecs__table dt { opacity: .7; }
+  .pspecs__table dd { margin: 0; font-weight: 600; text-align: end; }
+  .pspecs__ticks, .pspecs__box { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .pspecs__ticks li::before { content: "✓"; color: {{ section.settings.accent }}; font-weight: 700; margin-inline-end: .5rem; }
+  .pspecs__box li::before { content: "•"; color: {{ section.settings.accent }}; margin-inline-end: .5rem; }
+  .pspecs__guide { margin-top: 1.25rem; border-radius: 12px; padding: 1rem 1.25rem; background: rgb(0 0 0 / .03); }
+  .pspecs__guide summary { cursor: pointer; font-weight: 600; }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Product specifications",
+  "tag": "div",
+  "class": "pspecs-wrapper",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (leave empty to use translation)" },
+    { "type": "checkbox", "id": "show_size_guide", "label": "Show size guide", "default": true },
+    { "type": "color", "id": "accent", "label": "Accent colour", "default": "#0F766E" },
+    { "type": "range", "id": "padding", "label": "Vertical padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "Product specifications" }]
+}
+{% endschema %}

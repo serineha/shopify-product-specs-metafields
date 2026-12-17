@@ -1,0 +1,19 @@
+{
+  "products": {
+    "specs": {
+      "title": "المواصفات",
+      "highlights": "لماذا ستحبه",
+      "details": "التفاصيل",
+      "material": "الخامة",
+      "dimensions": "الأبعاد",
+      "weight": "الوزن",
+      "age": "العمر",
+      "origin": "بلد الصنع",
+      "warranty": "الضمان",
+      "delivery": "التوصيل",
+      "delivery_value": "{{ days }} أيام عمل",
+      "in_the_box": "محتويات العلبة",
+      "size_guide": "دليل المقاسات"
+    }
+  }
+}

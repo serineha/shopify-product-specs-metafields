@@ -1,0 +1,19 @@
+{
+  "products": {
+    "specs": {
+      "title": "Specifications",
+      "highlights": "Why you'll love it",
+      "details": "Details",
+      "material": "Material",
+      "dimensions": "Dimensions",
+      "weight": "Weight",
+      "age": "Age",
+      "origin": "Made in",
+      "warranty": "Warranty",
+      "delivery": "Delivery",
+      "delivery_value": "{{ days }} working days",
+      "in_the_box": "In the box",
+      "size_guide": "Size guide"
+    }
+  }
+}

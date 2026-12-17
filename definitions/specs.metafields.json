@@ -1,0 +1,12 @@
+[
+  { "key": "highlights",    "name": "Highlights",        "type": "list.single_line_text_field", "description": "3-6 short selling points" },
+  { "key": "material",      "name": "Material",          "type": "single_line_text_field" },
+  { "key": "dimensions",    "name": "Dimensions",        "type": "json", "description": "{\"length\":30,\"width\":20,\"height\":10,\"unit\":\"cm\"}" },
+  { "key": "weight",        "name": "Weight",            "type": "weight" },
+  { "key": "age_range",     "name": "Age range",         "type": "single_line_text_field" },
+  { "key": "origin",        "name": "Country of origin", "type": "single_line_text_field" },
+  { "key": "warranty",      "name": "Warranty",          "type": "single_line_text_field" },
+  { "key": "delivery_days", "name": "Delivery time",     "type": "single_line_text_field", "description": "e.g. 7–10" },
+  { "key": "in_the_box",    "name": "In the box",        "type": "list.single_line_text_field" },
+  { "key": "size_guide",    "name": "Size guide",        "type": "rich_text_field" }
+]
